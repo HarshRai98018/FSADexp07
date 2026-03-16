@@ -1,0 +1,214 @@
+{
+  "info": {
+    "name": "Course Management MySQL API",
+    "_postman_id": "9eb299db-39af-4b58-8ec4-e89bb4198ea6",
+    "description": "Beginner level CRUD and search testing for Course Management MySQL API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Course - Valid",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"courseId\": 1,\n  \"title\": \"Java\",\n  \"duration\": \"3 Months\",\n  \"fee\": 12000\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/courses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "courses"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Course - Invalid (fee <= 0)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"courseId\": 2,\n  \"title\": \"Spring\",\n  \"duration\": \"2 Months\",\n  \"fee\": 0\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/courses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "courses"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get All Courses",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/courses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "courses"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Course By ID - Valid",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/courses/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "courses",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Course By ID - Invalid",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/courses/999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "courses",
+            "999"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Update Course - Valid",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Java Full Stack\",\n  \"duration\": \"4 Months\",\n  \"fee\": 20000\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/courses/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "courses",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Update Course - Invalid ID",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Unknown\",\n  \"duration\": \"1 Month\",\n  \"fee\": 1000\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/courses/999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "courses",
+            "999"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Delete Course - Valid",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/courses/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "courses",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Delete Course - Invalid ID",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/courses/999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "courses",
+            "999"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Search By Title",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/courses/search/java",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "courses",
+            "search",
+            "java"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8081"
+    }
+  ]
+}

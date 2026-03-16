@@ -1,0 +1,7 @@
+com\klu\coursemanagement\entity\Course.class
+com\klu\coursemanagement\CourseManagementMySqlApiApplication.class
+com\klu\coursemanagement\repository\CourseRepository.class
+com\klu\coursemanagement\controller\CourseController.class
+com\klu\coursemanagement\service\CourseService.class
+com\klu\coursemanagement\payload\ApiResponse.class
+com\klu\coursemanagement\service\impl\CourseServiceImpl.class
